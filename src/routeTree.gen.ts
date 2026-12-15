@@ -438,7 +438,7 @@ declare module '@tanstack/react-router' {
     '/(private)': {
       id: '/(private)'
       path: ''
-      fullPath: ''
+      fullPath: '/'
       preLoaderRoute: typeof privateRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
@@ -452,14 +452,14 @@ declare module '@tanstack/react-router' {
     '/(private)/_sidebar': {
       id: '/(private)/_sidebar'
       path: ''
-      fullPath: ''
+      fullPath: '/'
       preLoaderRoute: typeof privateSidebarRouteRouteImport
       parentRoute: typeof privateRouteRoute
     }
     '/(public)/_grid-layout': {
       id: '/(public)/_grid-layout'
       path: ''
-      fullPath: ''
+      fullPath: '/'
       preLoaderRoute: typeof publicGridLayoutRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
