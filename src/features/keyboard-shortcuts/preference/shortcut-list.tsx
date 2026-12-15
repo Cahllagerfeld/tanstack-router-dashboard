@@ -1,4 +1,7 @@
-import { useAppHotkeyList } from "@tanstack/react-hotkeys";
+import {
+	resolvePlatformHotkey,
+	useAppHotkeyList,
+} from "@tanstack/react-hotkeys";
 import { Fragment } from "react";
 
 import { m } from "@/paraglide/messages";
@@ -23,16 +26,18 @@ export function ShortcutList({ enabled }: { enabled: boolean }) {
 				>
 					<span>{appHotkey.meta?.name}</span>
 					<KbdGroup>
-						{[appHotkey.hotkey ?? []].flat().map((key, index) => (
-							<Fragment key={key}>
-								{index > 0 && (
-									<span className="text-xs text-muted-foreground">
-										{m.keyboard_shortcuts_sequence_then()}
-									</span>
-								)}
-								<Kbd>{key}</Kbd>
-							</Fragment>
-						))}
+						{[resolvePlatformHotkey(appHotkey.hotkey) ?? []]
+							.flat()
+							.map((key, index) => (
+								<Fragment key={key}>
+									{index > 0 && (
+										<span className="text-xs text-muted-foreground">
+											{m.keyboard_shortcuts_sequence_then()}
+										</span>
+									)}
+									<Kbd>{key}</Kbd>
+								</Fragment>
+							))}
 					</KbdGroup>
 				</li>
 			))}
