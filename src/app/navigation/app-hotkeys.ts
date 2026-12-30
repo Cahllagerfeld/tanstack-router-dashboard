@@ -20,4 +20,10 @@ export const appHotkeys = defineAppHotkeys({
 		hotkey: ["G", "S"],
 		meta: { name: m.keyboard_shortcuts_go_to_settings() },
 	},
+	"settings.toggle-sidebar": {
+		hotkey: "Mod+B",
+		meta: { name: m.keyboard_shortcuts_toggle_settings_sidebar() },
+		// Holding the keys must not flap the sidebar.
+		options: { requireReset: true },
+	},
 });

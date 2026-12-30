@@ -2,6 +2,7 @@ import { Link, Outlet, useMatchRoute } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
+import type { ReactNode } from "react";
 
 import { ProjectSelect } from "@/features/projects/ui";
 import { m } from "@/paraglide/messages";
@@ -11,14 +12,47 @@ import { buttonVariants } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
 
 import { type SettingsNavItem, useSettingsNav } from "./use-settings-nav";
+import { useSettingsSidebar } from "./use-settings-sidebar";
 
 /** Settings pages beside a secondary nav: Server, Project, then Account settings. */
 export function SettingsLayout() {
+	const { open } = useSettingsSidebar();
+
 	return (
 		<div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-			<SettingsNav />
+			<SettingsSidebar open={open}>
+				<SettingsNav />
+			</SettingsSidebar>
 			<div className="min-w-0 flex-1">
 				<Outlet />
+			</div>
+		</div>
+	);
+}
+
+/**
+ * Slides its content out to the left, or upwards where the sidebar stacks above
+ * the page. It stays mounted to keep the filter, and clips instead of hiding
+ * overflow because a scroll container would break the sticky nav.
+ */
+function SettingsSidebar({
+	open,
+	children,
+}: {
+	open: boolean;
+	children: ReactNode;
+}) {
+	return (
+		<div
+			inert={!open}
+			data-state={open ? "open" : "closed"}
+			className={cn(
+				"grid shrink-0 grid-cols-[minmax(0,1fr)] content-end overflow-clip transition-[grid-template-rows,width] duration-300 ease-out motion-reduce:transition-none lg:grid-rows-[1fr]",
+				open ? "grid-rows-[1fr] lg:w-64" : "grid-rows-[0fr] lg:w-0"
+			)}
+		>
+			<div className="flex min-h-0 flex-col justify-end lg:items-end">
+				{children}
 			</div>
 		</div>
 	);
@@ -35,7 +69,7 @@ function SettingsNav() {
 	} = useSettingsNav();
 
 	return (
-		<div className="w-full shrink-0 border-b bg-sidebar text-sidebar-foreground lg:w-64 lg:border-r lg:border-b-0">
+		<div className="w-full shrink-0 border-b bg-sidebar text-sidebar-foreground lg:w-64 lg:grow lg:border-r lg:border-b-0">
 			<nav
 				aria-label={m.settings_nav_label()}
 				className="relative flex flex-col gap-4 p-3 lg:sticky lg:top-0"

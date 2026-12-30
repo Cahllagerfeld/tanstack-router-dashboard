@@ -126,6 +126,7 @@
 	"keyboard_shortcuts_sequence_then": "then",
 	"keyboard_shortcuts_setting_description": "Navigate with key sequences such as G then P. This setting applies to this browser only.",
 	"keyboard_shortcuts_setting_label": "Keyboard shortcuts",
+	"keyboard_shortcuts_toggle_settings_sidebar": "Toggle settings sidebar",
 	"pipelines_navigation_label": "Pipelines",
 	"pipelines_table_created_at": "Created at",
 	"pipelines_table_description": "Description",
