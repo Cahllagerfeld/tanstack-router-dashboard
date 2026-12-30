@@ -1,6 +1,7 @@
 import {
 	resolvePlatformHotkey,
 	useAppHotkeyList,
+	useFormatForDisplay,
 } from "@tanstack/react-hotkeys";
 import { Fragment } from "react";
 
@@ -11,6 +12,7 @@ import { Kbd, KbdGroup } from "@/shared/ui/kbd";
 /** Every shortcut in the `HotkeysProvider` registry, dimmed while shortcuts are off. */
 export function ShortcutList({ enabled }: { enabled: boolean }) {
 	const hotkeys = useAppHotkeyList();
+	const formatForDisplay = useFormatForDisplay();
 
 	return (
 		<ul
@@ -35,7 +37,7 @@ export function ShortcutList({ enabled }: { enabled: boolean }) {
 											{m.keyboard_shortcuts_sequence_then()}
 										</span>
 									)}
-									<Kbd>{key}</Kbd>
+									<Kbd>{formatForDisplay(key)}</Kbd>
 								</Fragment>
 							))}
 					</KbdGroup>

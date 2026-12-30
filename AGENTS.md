@@ -91,7 +91,7 @@ All application-owned user-facing strings must use Paraglide messages and have b
 
 If a shadcn primitive exists for the UI element needed, always use the shadcn one. Do not build a custom equivalent when a shadcn component already covers it. If not installed, install it.
 
-Secondary navigation that never collapses, such as the Settings nav, is a plain `<nav>` composed from shadcn controls (`Input`, `buttonVariants`, `Select`), not the shadcn `Sidebar`. Its provider, collapse state, keyboard toggle, and mobile sheet add behavior such a nav does not use.
+The Settings nav is a plain `<nav>` composed from shadcn controls (`Input`, `buttonVariants`, `Select`), not the shadcn `Sidebar`. Its collapse is one boolean, toggled by a header button and through the `appHotkeys` registry; the `Sidebar` provider, own key listener, and mobile sheet would bypass that registry and add behavior the nav does not use.
 
 ### Motion
 

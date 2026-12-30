@@ -126,6 +126,7 @@
 	"keyboard_shortcuts_sequence_then": "dann",
 	"keyboard_shortcuts_setting_description": "Navigiere mit Tastenfolgen wie G, dann P. Diese Einstellung gilt nur für diesen Browser.",
 	"keyboard_shortcuts_setting_label": "Tastaturkürzel",
+	"keyboard_shortcuts_toggle_settings_sidebar": "Einstellungs-Seitenleiste ein- oder ausblenden",
 	"pipelines_navigation_label": "Pipelines",
 	"pipelines_table_created_at": "Erstellt am",
 	"pipelines_table_description": "Beschreibung",
